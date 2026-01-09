@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  rpa-api:
+    build: infra
+    container_name: rpa_cobranca_creci
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./storage:/app/storage
+    environment:
+      - MAX_THREADS=5
+      # Configuração para forçar o Playwright a usar o Firefox no seu código Python
+      - BROWSER_CHANNEL=firefox
+    # Importante para evitar crash de memória em navegadores dentro do Docker
+    ipc: host
+    restart: unless-stopped
